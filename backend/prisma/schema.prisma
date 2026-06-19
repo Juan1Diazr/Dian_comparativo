@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./conciliacion.db"
+}
+
+model DianFactura {
+  id         Int      @id @default(autoincrement())
+
+  nit        String?
+  proveedor  String?
+  prefijo    String?
+  folio      String?
+  fecha      String?
+  total      Float?
+
+  createdAt  DateTime @default(now())
+}
+model AgilFactura {
+  id         Int @id @default(autoincrement())
+
+  nit        String?
+  proveedor  String?
+
+  prefijo    String?
+  factura    String?
+
+  fecha      String?
+  valor      Float?
+}
+model AgilEgreso {
+  id Int @id @default(autoincrement())
+
+  documento String?
+  fecha String?
+
+  nit String?
+  proveedor String?
+
+  valor Float?
+}
